@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Letter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .letter {
+      background: white;
+      padding: 30px;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .letter h1 {
+      color: #e63946;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      animation: float 3s infinite alternate;
+    }
+
+    .letter p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #444;
+      opacity: 0;
+      animation: fadeText 3s forwards;
+    }
+
+    .poem {
+      margin-top: 20px;
+      font-style: italic;
+      color: #d62828;
+      font-size: 1.3rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeText {
+      to { opacity: 1; }
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff6b6b;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10%); opacity: 1; }
+      to { transform: translateY(110%); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <h1>My Dearest Love,</h1>
+    <p>
+      In the quiet of my heart, your name softly lingers,  
+      Like a song carried gently by the evening wind.  
+      You are the ink upon my pages,  
+      The dawn that colors my skies with hope.
+    </p>
+
+    <div class="poem">
+      "Your smile is the sunrise that wakes my soul,<br>
+      Your touch, the fire that makes me whole.<br>
+      In every heartbeat, a verse takes flight,<br>
+      You are my day, my dream, my night."
+    </div>
+
+    <p style="margin-top:20px;">Forever yours,<br>The One Who Adores You ❤️</p>
+  </div>
+
+  <div class="hearts"></div>
+
+  <script>
+    const heartsContainer = document.querySelector('.hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
